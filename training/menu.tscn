@@ -1,0 +1,134 @@
+[gd_scene load_steps=12 format=3 uid="uid://byspgidv72k6q"]
+
+[ext_resource type="Script" uid="uid://car1p1wd5ulq7" path="res://menu.gd" id="2_4hy44"]
+[ext_resource type="Script" uid="uid://dwibygyt4haab" path="res://MenuCamera.gd" id="2_ouk20"]
+[ext_resource type="Script" uid="uid://dj7b5452g2tgd" path="res://play_button_signals.gd" id="4_4hy44"]
+[ext_resource type="Script" uid="uid://38u061136qeh" path="res://slots.gd" id="4_ytr4m"]
+[ext_resource type="Script" uid="uid://bu2fnswsrsg72" path="res://playSlot.gd" id="5_ytr4m"]
+[ext_resource type="Script" uid="uid://c8vbejch4qwc0" path="res://slot_2.gd" id="6_l48gv"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ouk20"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mae5d"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ouk20"]
+
+[sub_resource type="Sky" id="Sky_ouk20"]
+sky_material = SubResource("ProceduralSkyMaterial_ouk20")
+
+[sub_resource type="Environment" id="Environment_mae5d"]
+background_mode = 2
+sky = SubResource("Sky_ouk20")
+
+[node name="Menu" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(10, 0, 0, 0, 0.5, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("BoxMesh_ouk20")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(10, 0, 0, 0, 0.5, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("BoxShape3D_mae5d")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.05108104, 0.99869454, 0, -0.99869454, -0.05108104, 0, 2.843062, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_mae5d")
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0866294, 0)
+current = true
+script = ExtResource("2_ouk20")
+
+[node name="Menu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_4hy44")
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 40
+
+[node name="playButton" type="Button" parent="Menu/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Play"
+script = ExtResource("4_4hy44")
+
+[node name="settingsButton" type="Button" parent="Menu/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Options"
+
+[node name="Slots" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_ytr4m")
+
+[node name="MarginContainer" type="MarginContainer" parent="Slots"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Slots/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 40
+
+[node name="Slot1" type="Button" parent="Slots/MarginContainer/VBoxContainer" groups=["saveScene"]]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "slot1"
+script = ExtResource("5_ytr4m")
+
+[node name="Slot2" type="Button" parent="Slots/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Slot 2"
+script = ExtResource("6_l48gv")
+
+[node name="Slot3" type="Button" parent="Slots/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[connection signal="pressed" from="Menu/MarginContainer/VBoxContainer/playButton" to="Menu" method="_on_play_button_pressed"]
+[connection signal="pressed" from="Menu/MarginContainer/VBoxContainer/playButton" to="Slots" method="_on_play_button_pressed"]
+[connection signal="pressed" from="Slots/MarginContainer/VBoxContainer/Slot2" to="Slots/MarginContainer/VBoxContainer/Slot2" method="_on_pressed"]

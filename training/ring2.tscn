@@ -1,0 +1,82 @@
+[gd_scene load_steps=16 format=3 uid="uid://dsv54llb5k4g4"]
+
+[ext_resource type="PackedScene" uid="uid://dqwyt2f6fb2gu" path="res://player.tscn" id="1_hu2nu"]
+[ext_resource type="Script" uid="uid://ciad37phvnpva" path="res://ring_2_to_ring_1.gd" id="3_xhyw3"]
+[ext_resource type="Script" uid="uid://df7dd4ssia7h2" path="res://saverloader_ring_2.gd" id="4_hqms2"]
+[ext_resource type="PackedScene" uid="uid://d1klqdq5x85q4" path="res://exit.tscn" id="4_xhyw3"]
+[ext_resource type="Script" uid="uid://clwtligo18mrf" path="res://playerPositionManager.gd" id="5_hqms2"]
+[ext_resource type="Script" uid="uid://bm6fdaey7ptga" path="res://checkpointTest.gd" id="6_fo1bt"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_uumwy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hu2nu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tfcug"]
+
+[sub_resource type="Sky" id="Sky_tfcug"]
+sky_material = SubResource("ProceduralSkyMaterial_tfcug")
+
+[sub_resource type="Environment" id="Environment_xhyw3"]
+background_mode = 2
+sky = SubResource("Sky_tfcug")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xhyw3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tfcug"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fo1bt"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_nxn40"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(60, 0, 0, 0, 2, 0, 0, 0, 60, 0, 0, 0)
+mesh = SubResource("BoxMesh_uumwy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(60, 0, 0, 0, 2, 0, 0, 0, 60, 0, 0, 0)
+shape = SubResource("BoxShape3D_hu2nu")
+
+[node name="Player" parent="." instance=ExtResource("1_hu2nu")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.3287015, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_xhyw3")
+
+[node name="Exit" parent="." instance=ExtResource("4_xhyw3")]
+
+[node name="Ring2toRing1" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.233107)
+script = ExtResource("3_xhyw3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ring2toRing1"]
+shape = SubResource("BoxShape3D_xhyw3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ring2toRing1"]
+mesh = SubResource("BoxMesh_tfcug")
+
+[node name="saverloaderRing2" type="Node" parent="."]
+script = ExtResource("4_hqms2")
+
+[node name="Node" type="Node" parent="."]
+script = ExtResource("5_hqms2")
+
+[node name="Checkpoint" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2770257)
+script = ExtResource("6_fo1bt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoint"]
+shape = SubResource("BoxShape3D_fo1bt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Checkpoint"]
+mesh = SubResource("BoxMesh_nxn40")
+
+[connection signal="body_entered" from="Ring2toRing1" to="Ring2toRing1" method="_on_body_entered"]
+[connection signal="body_entered" from="Ring2toRing1" to="saverloaderRing2" method="_on_ring_2_to_ring_1_body_entered"]
+[connection signal="body_entered" from="Checkpoint" to="Checkpoint" method="_on_body_entered"]
