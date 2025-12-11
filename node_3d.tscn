@@ -1,0 +1,122 @@
+[gd_scene load_steps=19 format=3 uid="uid://cypj50xfojhcj"]
+
+[ext_resource type="PackedScene" uid="uid://dqwyt2f6fb2gu" path="res://player.tscn" id="1_irndh"]
+[ext_resource type="Script" uid="uid://bgq6x2mohiqt1" path="res://test.gd" id="2_noarx"]
+[ext_resource type="Script" uid="uid://chitwkx7lbm7i" path="res://expermient.gd" id="3_a0tk4"]
+[ext_resource type="Script" uid="uid://dr3unrjckb5io" path="res://DialogueManager.gd" id="4_r3fl7"]
+[ext_resource type="Script" uid="uid://dbhlufqlj8gck" path="res://saverloader.gd" id="6_i5arm"]
+[ext_resource type="Script" uid="uid://cx45g5ueu1ath" path="res://portalPositionManager.gd" id="6_wc5p8"]
+[ext_resource type="PackedScene" uid="uid://d1klqdq5x85q4" path="res://exit.tscn" id="7_wc5p8"]
+[ext_resource type="Script" uid="uid://c16fcjqxfuumo" path="res://SpawnTest.gd" id="8_jsk3o"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_88owh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a202f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_a202f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_noarx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_r3fl7"]
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_a0tk4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jka67"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i5arm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4arys"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6iypd"]
+
+[node name="Main" type="Node3D"]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(60, 0, 0, 0, 2, 0, 0, 0, 60, 0, 0, 0)
+mesh = SubResource("BoxMesh_88owh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(60, 0, 0, 0, 2, 0, 0, 0, 60, 0, 0, 0)
+shape = SubResource("BoxShape3D_a202f")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 7, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("1_irndh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.49585, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 3.3588567, 0, 0, 0, 14.631748, 4.5502234, 0, 0)
+mesh = SubResource("BoxMesh_a202f")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 3.3588567, 0, 0, 0, 14.631748, 4.5502234, 0, 0)
+shape = SubResource("BoxShape3D_noarx")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2304544, 2.2348142, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 3.3588567, 0, 0, 0, 14.631748, 4.5502234, 0, 0)
+mesh = SubResource("BoxMesh_a202f")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 3.3588567, 0, 0, 0, 14.631748, 4.5502234, 0, 0)
+shape = SubResource("BoxShape3D_noarx")
+
+[node name="test" type="Node" parent="."]
+script = ExtResource("2_noarx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.5856612, 0, 0, 0, 2.491045, 0, 0, 0, 1.8514202, -3.7796502, 1.7015977, 0)
+mesh = SubResource("BoxMesh_r3fl7")
+script = ExtResource("3_a0tk4")
+
+[node name="Sprite3D" type="Sprite3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.65215313, 0, 0)
+texture = SubResource("CurveXYZTexture_a0tk4")
+
+[node name="DialogueManager" type="Node" parent="."]
+script = ExtResource("4_r3fl7")
+
+[node name="Exit" parent="." instance=ExtResource("7_wc5p8")]
+
+[node name="ProximityDialog" type="Node3D" parent="."]
+
+[node name="portal2" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.550241, 0.8061161, 0)
+script = ExtResource("6_wc5p8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="portal2"]
+transform = Transform3D(1.1553832, 0, 0, 0, 1, 0, 0, 0, 0.9999998, 0, 0, 0)
+mesh = SubResource("BoxMesh_jka67")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="portal2"]
+shape = SubResource("BoxShape3D_i5arm")
+
+[node name="saverloader" type="Node" parent="."]
+script = ExtResource("6_i5arm")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67217004, 2.6660926)
+script = ExtResource("8_jsk3o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D"]
+mesh = SubResource("BoxMesh_4arys")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_6iypd")
+
+[connection signal="body_entered" from="portal2" to="Player" method="_on_portal_2_body_entered"]
+[connection signal="body_entered" from="portal2" to="portal2" method="_on_body_entered"]
+[connection signal="body_entered" from="portal2" to="saverloader" method="_on_portal_2_body_entered"]
+[connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]

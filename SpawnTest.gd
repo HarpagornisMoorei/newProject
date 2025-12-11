@@ -1,0 +1,11 @@
+extends Area3D
+
+
+
+
+func _on_body_entered(body: Node3D) -> void:
+	playerPosition.playerPosition.emit(position, true)
+	SceneChange.ChangeScene.emit(1, "write")
+		
+	
+	pass # Replace with function body.
